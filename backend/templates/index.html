@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Diagnosis System</title>
+    <link rel="stylesheet" href="web_app/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistem Diagnosa Penyakit</h1>
+        <div id="loading" class="hidden">Loading...</div>
+        <div id="diagnosis-area" class="hidden">
+            <div id="message"></div>
+
+            <div class="horizontal-layout">
+                <div id="symptoms-section" class="symptoms-column">
+                    <h2>Gejala yang Dialami:</h2>
+                    <form id="symptom-form">
+                        <div id="symptom-questions-container"> </div>
+                        <div class="button-group">
+                            <button type="submit">Kirim Gejala</button>
+                            <button type="button" id="reset-symptoms-button" class="hidden">Reset Gejala</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="diseases-column">
+                    <div id="category-prediction-area" class="hidden">
+                        <h3>Prediksi Kategori:</h3>
+                        <ul id="category-list"></ul>
+                    </div>
+
+                    <div id="disease-prediction-area" class="hidden">
+                        <h3>Penyakit yang Mungkin:</h3>
+                        <ul id="disease-list"></ul>
+                    </div>
+                </div>
+            </div>
+            <div id="final-result-area" class="hidden">
+                <p id="final-message"></p>
+                <p id="final-diagnosis"></p>
+                <p id="final-confidence"></p>
+                <div id="possible-diseases-final">
+                    <h3>Penyakit yang Mungkin Terkait:</h3>
+                    <ul id="possible-diseases-list"></ul>
+                </div>
+                <button id="restart-button">Mulai Diagnosa Baru</button>
+            </div>
+        </div>
+        <button id="start-button">Mulai Diagnosa</button>
+    </div>
+
+    <script src="web_app/script.js"></script>
+</body>
+
+</html>

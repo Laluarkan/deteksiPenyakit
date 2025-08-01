@@ -1,0 +1,532 @@
+/* web_app/style.css */
+
+/* Warna Palet (Dark Theme):
+   - Background Utama: #2C3E50 (Dark Blue-Grey)
+   - Kontainer: #34495E (Slightly Lighter Dark Blue-Grey)
+   - Teks Utama: #ECF0F1 (Light Grey/Off-White)
+   - Aksen Hijau (Positif/Sukses): #2ECC71 (Emerald Green)
+   - Aksen Merah (Negatif/Peringatan): #E74C3C (Alizarin Red)
+   - Background Sekunder (misal list item, form): #3E5268 (Medium Dark Blue-Grey)
+   - Border: #4B6584 (Darker Blue-Grey)
+   - Hover/Active pada item: #4A607D (Slightly Lighter Medium Dark Blue-Grey)
+*/
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2C3E50;
+    /* Dark Blue-Grey */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Pastikan ini min-height untuk fleksibilitas */
+    margin: 0;
+    color: #ECF0F1;
+    /* Light Grey/Off-White for general text */
+    overflow-y: auto;
+    /* Izinkan scroll pada body jika konten melebihi viewport, tapi kita usahakan tidak */
+}
+
+.container {
+    background-color: #34495E;
+    /* Slightly Lighter Dark Blue-Grey */
+    padding: 20px 30px;
+    /* Mengurangi padding kontainer */
+    border-radius: 10px;
+    /* Sedikit lebih kecil */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    /* Shadow sedikit lebih kecil */
+    width: 100%;
+    max-width: 850px;
+    /* Mengurangi max-width kontainer agar lebih compact */
+    text-align: center;
+    box-sizing: border-box;
+    border: 1px solid #4B6584;
+    margin: 20px auto;
+    /* Tambahkan margin auto vertikal untuk centering dan spasi */
+}
+
+h1 {
+    color: #ECF0F1;
+    margin-bottom: 18px;
+    /* Mengurangi margin */
+    font-size: 2em;
+    /* Mengurangi ukuran font H1 */
+    font-weight: 600;
+}
+
+h2 {
+    color: #BDC3C7;
+    margin-top: 25px;
+    /* Mengurangi margin */
+    margin-bottom: 12px;
+    /* Mengurangi margin */
+    font-size: 1.5em;
+    /* Mengurangi ukuran font H2 */
+    font-weight: 500;
+}
+
+h3 {
+    color: #2ECC71;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    /* Mengurangi margin */
+    font-size: 1.2em;
+    /* Mengurangi ukuran font H3 */
+    font-weight: 600;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    /* Mengurangi gap */
+    margin-top: 20px;
+    /* Mengurangi margin */
+}
+
+button {
+    background-color: #2ECC71;
+    color: #2C3E50;
+    padding: 10px 20px;
+    /* Mengurangi padding tombol */
+    border: none;
+    border-radius: 6px;
+    /* Mengurangi border radius */
+    cursor: pointer;
+    font-size: 1em;
+    /* Mengurangi ukuran font tombol */
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    /* Shadow lebih kecil */
+}
+
+button:hover {
+    background-color: #27AE60;
+    transform: translateY(-1px);
+    /* Efek hover lebih halus */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+#restart-button{
+    background-color: #34495E;
+    color: #ECF0F1;
+}
+
+#restart-button:hover{
+    /* background-color: #4d6b8a; */
+    background-color: #19232d;
+    color: #ECF0F1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+    transform: translateY(-1px); 
+}
+
+#reset-symptoms-button {
+    background-color: #2ECC71;
+    color: #2C3E50;
+}
+
+#reset-symptoms-button:hover {
+    background-color: #27AE60;
+    transform: translateY(-1px);
+    /* Efek hover lebih halus */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    margin-bottom: 18px;
+    padding: 12px;
+    /* Mengurangi padding */
+    background-color: #28B463;
+    border-left: 5px solid #229954;
+    /* Mengurangi border left */
+    border-radius: 6px;
+    /* Mengurangi border radius */
+    color: #ECF0F1;
+    font-size: 1em;
+    /* Mengurangi ukuran font */
+    line-height: 1.4;
+    /* Mengurangi line height */
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    /* Shadow lebih kecil */
+}
+
+#loading {
+    font-size: 1.1em;
+    /* Mengurangi ukuran font */
+    color: #BDC3C7;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.7;
+    }
+}
+
+/* Kontainer Flexbox untuk Gejala dan Prediksi Penyakit */
+.horizontal-layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    /* Mengurangi gap */
+    margin-top: 15px;
+    /* Mengurangi margin */
+}
+
+.symptoms-column {
+    flex: 2;
+    min-width: 400px;
+    /* Pastikan ini 400px atau lebih tinggi */
+    background-color: #3E5268;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+    border: 1px solid #4A607D;
+
+    /* Hapus properti grid dari sini */
+    /* display: grid; */
+    /* grid-template-columns: 1fr 1fr; */
+    /* gap: 12px; */
+    /* align-items: start; */
+}
+
+.diseases-column {
+    flex: 1;
+    min-width: 220px;
+    /* Mengurangi min-width kolom penyakit */
+    background-color: #3E5268;
+    padding: 12px;
+    /* Mengurangi padding kolom */
+    border-radius: 8px;
+    /* Mengurangi border radius */
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+    /* Shadow lebih kecil */
+    border: 1px solid #4A607D;
+}
+
+
+/* Symptom Questions Styling */
+#symptom-form {
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.symptom-question {
+    display: flex;
+    /* Biarkan ini flex untuk internal item */
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #3B506B;
+    padding: 10px 12px;
+    /* margin-bottom: 0; */
+    /* Hapus atau set ke 0 karena gap grid */
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    border: 1px solid #4A607D;
+    text-align: left;
+    height: 100px;
+    min-height: 100px;
+    max-height: 100px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#symptom-questions-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.symptom-question p {
+    font-size: 0.95em;
+    /* Mengurangi ukuran font pertanyaan */
+    font-weight: 500;
+    color: #ECF0F1;
+    margin-bottom: 10px;
+    /* Mengurangi margin antara pertanyaan dan tombol */
+    margin-top: auto;
+}
+
+.symptom-question .button-group-radio {
+    display: flex;
+    gap: 10px;
+    /* Mengurangi gap antar tombol Ya/Tidak */
+    width: 100%;
+    justify-content: center;
+}
+
+.symptom-question label {
+    flex: 1;
+    display: block;
+    padding: 8px 0;
+    /* Mengurangi padding tombol Ya/Tidak */
+    text-align: center;
+    border-radius: 5px;
+    /* Mengurangi border radius */
+    cursor: pointer;
+    font-size: 0.9em;
+    /* Mengurangi ukuran font tombol Ya/Tidak */
+    font-weight: 600;
+    transition: all 0.2s ease;
+    /* border: 2px solid #5D80A6; */
+    background-color: #4C6582;
+    color: #ECF0F1;
+    user-select: none;
+}
+
+.symptom-question input[type="radio"] {
+    display: none;
+}
+
+/* Gaya saat radio button tidak dipilih (default) */
+.symptom-question input[type="radio"]+label {
+    /* border: 1px solid #5D80A6; */
+    background-color: #4C6582;
+    color: #ECF0F1;
+}
+
+/* Gaya saat radio button "Ya" dipilih */
+.symptom-question input[type="radio"][value="ya"]:checked+label {
+    background-color: #2ECC71;
+    color: #2C3E50;
+    border-color: #2ECC71;
+    box-shadow: 0 2px 6px rgba(46, 204, 113, 0.35);
+    /* Shadow lebih kecil */
+}
+
+.symptom-question input[type="radio"][value="ya"]+label:hover {
+    background-color: #2ECC71;
+    
+    transform: translateY(-1px);
+}
+
+/* Gaya saat radio button "Tidak" dipilih */
+.symptom-question input[type="radio"][value="tidak"]:checked+label {
+    background-color: #E74C3C;
+    color: white;
+    border-color: #E74C3C;
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.35);
+    /* Shadow lebih kecil */
+}
+
+.symptom-question input[type="radio"][value="tidak"]+label:hover {
+    background-color: #E74C3C;
+    
+    transform: translateY(-1px);
+}
+/* Gaya hover untuk label */
+/* .symptom-question label:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    transform: translateY(-1px);
+} */
+
+/* Prediction List Styling */
+#category-list,
+#disease-list,
+#possible-diseases-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+#category-list li,
+#disease-list li,
+#possible-diseases-list li {
+    background-color: #4A607D;
+    border: 1px solid #5D80A6;
+    padding: 8px 12px;
+    /* Mengurangi padding */
+    margin-bottom: 6px;
+    /* Mengurangi margin */
+    border-radius: 5px;
+    /* Mengurangi border radius */
+    font-size: 0.95em;
+    /* Mengurangi ukuran font */
+    color: #ECF0F1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    /* Shadow lebih kecil */
+}
+
+#category-list li:last-child,
+#disease-list li:last-child,
+#possible-diseases-list li:last-child {
+    margin-bottom: 0;
+}
+
+#category-prediction-area,
+#disease-prediction-area,
+#possible-diseases-final {
+    margin-top: 0;
+    padding: 12px;
+    /* Mengurangi padding */
+    background-color: #3E5268;
+    border-radius: 8px;
+    border: 1px solid #4A607D;
+    margin-bottom: 12px;
+    /* Mengurangi margin */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Final Result Styling */
+#final-result-area {
+    margin-top: 25px;
+    /* Mengurangi margin */
+    padding: 20px;
+    /* Mengurangi padding */
+    background-color: #2ECC71;
+    border-radius: 10px;
+    /* Mengurangi border radius */
+    border: 1px solid #27AE60;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #2C3E50;
+}
+
+#final-result-area p {
+    font-size: 1.05em;
+    /* Mengurangi ukuran font */
+    margin-bottom: 8px;
+    color: #2C3E50;
+    line-height: 1.4;
+}
+
+#final-result-area #final-diagnosis {
+    font-weight: bold;
+    font-size: 1.3em;
+    /* Mengurangi ukuran font */
+    color: #2C3E50;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+#final-result-area #final-confidence {
+    font-size: 1em;
+    /* Mengurangi ukuran font */
+    color: #2C3E50;
+    margin-bottom: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px auto;
+        /* Margin atas/bawah 10px, auto horizontal */
+        padding: 15px;
+        max-width: 95%;
+        /* Agak lebih lebar di mobile */
+    }
+
+    #symptom-questions-container {
+        grid-template-columns: 1fr;
+        /* Satu kolom di layar kecil */
+        gap: 10px;
+        /* Sesuaikan gap */
+    }
+
+    .horizontal-layout {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .symptoms-column,
+    .diseases-column {
+        flex: auto;
+        min-width: unset;
+        /* Hapus min-width agar fleksibel */
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    button {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        width: 100%;
+    }
+
+    .symptom-question {
+        padding: 8px 10px;
+        margin-bottom: 6px;
+    }
+
+    .symptom-question p {
+        font-size: 0.9em;
+        margin-bottom: 8px;
+    }
+
+    .symptom-question .button-group-radio {
+        flex-direction: row;
+        /* Pertahankan horizontal untuk Ya/Tidak jika memungkinkan */
+        flex-wrap: wrap;
+        /* Izinkan wrap jika tidak muat */
+        gap: 8px;
+    }
+
+    .symptom-question label {
+        flex: 1;
+        min-width: calc(50% - 5px);
+        /* Setidaknya dua kolom, dengan mempertimbangkan gap */
+        padding: 7px 0;
+        font-size: 0.85em;
+    }
+
+    #message {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    #final-result-area {
+        padding: 15px;
+    }
+
+    #final-result-area p {
+        font-size: 0.95em;
+    }
+
+    #final-result-area #final-diagnosis {
+        font-size: 1.1em;
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Ganti 10.50.43.241 dengan IP lokal komputer Anda -->
+        <domain includeSubdomains="true">10.50.43.241</domain>
+        <!-- Jika Anda juga menggunakan emulator, tambahkan juga domain untuk emulator -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="symptom_margin_bottom">16dp</dimen>
+    <dimen name="symptom_text_padding_right">16dp</dimen>
+    <dimen name="symptom_item_padding_horizontal">16dp</dimen>
+    <dimen name="symptom_item_padding_vertical">16dp</dimen> <!-- Tingkatkan padding vertikal -->
+    <dimen name="symptom_margin_top_between_items">12dp</dimen> <!-- Tingkatkan margin antar item -->
+    <dimen name="symptom_item_min_height">90dp</dimen> <!-- Tinggi minimum untuk setiap item gejala -->
+</resources>
